@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wireframes · Instant Withdrawal</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wf-stage">
+    <section class="wf-screen">
+      <span class="wf-pill">Lo-fi wireframes · Instant Withdrawal MVP</span>
+      <h1 class="wf-h1">Instant Withdrawal — Wireframes</h1>
+      <p class="wf-sub">Low-fidelity, black-&amp;-white flows for the new instant-withdrawal MVP. These show structure and interaction only — all visuals are placeholders for design to own.</p>
+
+      <div class="wf-flow">
+        <a href="toggle-form.html"><span>Withdrawal page (Instant ON)</span><span class="step">step 1</span></a>
+        <a href="toggle-verification.html"><span>Verification</span><span class="step">step 2</span></a>
+        <a href="toggle-processing.html"><span>Processing &mdash; poll TAMS 3s / 6s / 10s</span><span class="step">step 3</span></a>
+        <a href="success.html"><span>Success</span><span class="step">4a</span></a>
+        <a href="toggle-form-disabled.html"><span>Failure &rarr; WD page, Instant disabled</span><span class="step">4b</span></a>
+        <a href="failure-option-a.html"><span>Option A &mdash; failure, customer chooses</span><span class="step">alt</span></a>
+        <a href="classic-started.html"><span>Standard withdrawal started</span><span class="step">end</span></a>
+      </div>
+
+      <div class="wf-note"><b>Two failure approaches are shown.</b> 4b: auto-return to the WD page with the Instant toggle disabled. Option A: show failure and let the customer decide.</div>
+    </section>
+  </div>
+  <script src="nav.js"></script>
+</body>
+</html>

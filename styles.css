@@ -1,0 +1,179 @@
+@import url('https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&display=swap');
+
+/* ============================================================
+   LOW-FIDELITY WIREFRAME DESIGN SYSTEM
+   Intentionally boxy, grey and "sketchy" so this reads as a
+   structural placeholder, NOT a finished visual design.
+   ============================================================ */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Balsamiq Sans', 'Comic Sans MS', 'Chalkboard SE', cursive;
+  background: #e7e7e7;
+  color: #2b2b2b;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- shared nav (rendered by nav.js) ---------- */
+.proto-nav {
+  position: sticky; top: 0; z-index: 50;
+  background: #2f2f2f; color: #eaeaea;
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 6px 10px; padding: 10px 16px; font-size: 12px;
+}
+.proto-nav .brand { font-weight: 700; margin-right: 6px; white-space: nowrap; }
+.proto-nav a {
+  color: #d8d8d8; text-decoration: none; font-weight: 700;
+  padding: 5px 9px; border: 1.5px solid transparent; border-radius: 4px;
+  white-space: nowrap;
+}
+.proto-nav a:hover { border-color: #888; color: #fff; }
+.proto-nav a.current { background: #dcdcdc; color: #1c1c1c; }
+.proto-nav .sep { color: #777; }
+
+/* ---------- screen frame ---------- */
+.wf-stage { display: flex; justify-content: center; padding: 44px 16px 90px; }
+.wf-screen {
+  background: #fff;
+  width: 100%; max-width: 460px;
+  border: 2.5px solid #333;
+  border-radius: 10px;
+  padding: 26px 24px 28px;
+  position: relative;
+}
+.wf-screen::before {
+  content: "WIREFRAME · lo-fi";
+  position: absolute; top: -10px; left: 18px;
+  background: #fff; padding: 0 8px;
+  font-size: 10.5px; letter-spacing: .6px; color: #8a8a8a;
+}
+
+/* ---------- type ---------- */
+.wf-h1 { font-size: 21px; font-weight: 700; margin: 8px 0 4px; }
+.wf-h2 { font-size: 17px; font-weight: 700; margin: 0 0 10px; }
+.wf-sub { color: #666; font-size: 13px; line-height: 1.5; margin: 0 0 18px; }
+
+/* skeleton text bars */
+.wf-bar { height: 9px; background: #d4d4d4; border-radius: 3px; margin: 6px 0; }
+.wf-bar.w90 { width: 90%; } .wf-bar.w75 { width: 75%; }
+.wf-bar.w60 { width: 60%; } .wf-bar.w40 { width: 40%; }
+
+/* ---------- pill / screen-role tag ---------- */
+.wf-pill {
+  display: inline-block; font-size: 10.5px; letter-spacing: .4px;
+  border: 1.5px solid #8c8c8c; border-radius: 999px;
+  padding: 3px 11px; color: #555; margin-bottom: 14px;
+}
+
+/* ---------- fields ---------- */
+.wf-field {
+  border: 1.5px solid #9a9a9a; border-radius: 5px;
+  padding: 9px 12px; margin: 10px 0; background: #fff;
+}
+.wf-field .lab { display: block; font-size: 11px; color: #7c7c7c; margin-bottom: 3px; }
+.wf-field .val { font-size: 14px; font-weight: 700; color: #333; }
+.wf-field.dropdown { display: flex; align-items: center; justify-content: space-between; }
+.wf-field.dropdown .chev { color: #7c7c7c; font-size: 12px; }
+.wf-field.input { border-style: solid; border-width: 2px; }
+
+/* ---------- buttons ---------- */
+.wf-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+.wf-btn {
+  font-family: inherit; font-size: 14px; font-weight: 700;
+  padding: 11px 22px; border-radius: 6px; cursor: pointer;
+  text-decoration: none; display: inline-block; text-align: center;
+}
+.wf-btn.primary { background: #cfcfcf; border: 2px solid #333; color: #1f1f1f; }
+.wf-btn.primary:hover { background: #c2c2c2; }
+.wf-btn.ghost { background: #fff; border: 2px solid #888; color: #444; }
+.wf-btn.ghost:hover { border-color: #444; }
+.wf-btn.block { width: 100%; }
+
+/* ---------- toggle row ---------- */
+.wf-toggle-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  border: 1.5px dashed #8a8a8a; border-radius: 6px;
+  padding: 12px 14px; margin: 12px 0; background: #f6f6f6;
+}
+.wf-toggle-row.off { opacity: .65; }
+.wf-toggle-row .tl { font-size: 14px; font-weight: 700; display: flex; align-items: center; }
+.wf-tag { font-size: 10px; border: 1.5px solid #888; border-radius: 999px; padding: 2px 7px; color: #555; margin-left: 8px; }
+
+.wf-toggle {
+  width: 46px; height: 26px; border: 2px solid #555; border-radius: 999px;
+  position: relative; flex-shrink: 0; background: #fff; cursor: pointer;
+}
+.wf-toggle .knob {
+  position: absolute; top: 2px; width: 18px; height: 18px;
+  border: 2px solid #555; border-radius: 50%; background: #bbb; transition: .15s;
+}
+.wf-toggle.on { background: #c4c4c4; }
+.wf-toggle.on .knob { right: 2px; background: #555; }
+.wf-toggle.off .knob { left: 2px; background: #ddd; }
+
+/* ---------- alert / notice ---------- */
+.wf-alert {
+  display: flex; gap: 10px; align-items: flex-start;
+  border: 1.5px dashed #8a8a8a; border-radius: 6px;
+  padding: 12px 14px; margin: 12px 0; background: #f3f3f3;
+}
+.wf-alert .a-ttl { font-size: 13px; font-weight: 700; color: #333; margin-bottom: 5px; }
+.wf-icon {
+  width: 26px; height: 26px; border: 2px solid #777; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; color: #555; flex-shrink: 0;
+}
+
+/* ---------- detail rows ---------- */
+.wf-rows { margin: 12px 0; }
+.wf-row {
+  display: flex; justify-content: space-between;
+  padding: 11px 2px; border-bottom: 1px solid #e2e2e2; font-size: 13px;
+}
+.wf-row:last-child { border-bottom: none; }
+.wf-row .k { color: #777; }
+.wf-row .v { font-weight: 700; color: #333; }
+
+/* ---------- status block ---------- */
+.wf-status { text-align: center; padding: 8px 0 2px; }
+.wf-circle {
+  width: 78px; height: 78px; border: 2.5px solid #555; border-radius: 50%;
+  margin: 6px auto 16px; display: flex; align-items: center; justify-content: center;
+  font-size: 32px; font-weight: 700; color: #555;
+}
+
+/* spinner placeholder */
+.wf-spinner {
+  width: 62px; height: 62px; border: 4px solid #dcdcdc; border-top-color: #777;
+  border-radius: 50%; margin: 8px auto 18px; animation: wfspin 1s linear infinite;
+}
+@keyframes wfspin { to { transform: rotate(360deg); } }
+
+/* ---------- timeline ---------- */
+.wf-timeline { max-width: 340px; margin: 18px auto 6px; text-align: left; }
+.wf-step { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: #8a8a8a; padding: 6px 0; }
+.wf-step .pip { width: 14px; height: 14px; border: 2px solid #999; border-radius: 50%; flex-shrink: 0; }
+.wf-step.active { color: #333; font-weight: 700; }
+.wf-step.active .pip { background: #777; border-color: #555; }
+
+/* ---------- choices ---------- */
+.wf-choices { display: flex; flex-direction: column; gap: 10px; margin: 16px 0 4px; }
+
+/* ---------- annotation callout ---------- */
+.wf-note {
+  border-left: 3px solid #999; background: #fafafa;
+  padding: 8px 12px; margin: 14px 0 2px; font-size: 12px; color: #555; line-height: 1.5;
+}
+.wf-note b { color: #333; }
+
+/* ---------- overview flow list ---------- */
+.wf-flow { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.wf-flow a {
+  border: 1.5px solid #999; border-radius: 6px; padding: 11px 14px;
+  text-decoration: none; color: #333; font-weight: 700; font-size: 14px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.wf-flow a:hover { background: #f2f2f2; }
+.wf-flow a .step { color: #999; font-weight: 400; font-size: 12px; }

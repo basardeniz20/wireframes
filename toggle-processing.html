@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Processing · Wireframe</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wf-stage">
+    <section class="wf-screen">
+      <span class="wf-pill">Step 3 · Processing</span>
+
+      <div class="wf-status">
+        <div class="wf-spinner"></div>
+        <h2 class="wf-h2">Processing your instant withdrawal&hellip;</h2>
+        <p class="wf-sub" style="margin-bottom:0">Hang tight &mdash; we&rsquo;re confirming with your bank.</p>
+      </div>
+
+      <div class="wf-timeline">
+        <div class="wf-step active"><span class="pip"></span> Check funding-order status with TAMS &mdash; 3s</div>
+        <div class="wf-step"><span class="pip"></span> Still waiting &mdash; show &ldquo;taking a bit longer&rdquo; &mdash; 6s</div>
+        <div class="wf-step"><span class="pip"></span> Resolve to success or failure &mdash; 10s</div>
+      </div>
+
+      <div class="wf-note"><b>FE polls TAMS at 3s / 6s / 10s</b> (interval polling, not WebSockets). A CDC event for email/push is always fired on both success and failure.</div>
+
+      <div class="wf-note" style="border-color:#bbb"><b>Prototype only &mdash; choose an outcome:</b></div>
+      <div class="wf-choices">
+        <a class="wf-btn ghost block" href="success.html">&rarr; Success</a>
+        <a class="wf-btn ghost block" href="toggle-form-disabled.html">&rarr; Failure (toggle approach)</a>
+        <a class="wf-btn ghost block" href="failure-option-a.html">&rarr; Failure (Option A)</a>
+      </div>
+    </section>
+  </div>
+  <script src="nav.js"></script>
+</body>
+</html>

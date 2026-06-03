@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Option A · Failure · Wireframe</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wf-stage">
+    <section class="wf-screen">
+      <span class="wf-pill">Failure &middot; Option A (customer chooses)</span>
+      <div class="wf-status">
+        <div class="wf-circle">&#10005;</div>
+        <h2 class="wf-h2">Instant withdrawal didn&rsquo;t go through</h2>
+        <p class="wf-sub">No money has left your account. How would you like to continue?</p>
+      </div>
+
+      <div class="wf-choices">
+        <a class="wf-btn ghost block" href="toggle-verification.html">Try instant again</a>
+        <a class="wf-btn primary block" href="classic-started.html">Continue with standard withdrawal (1&ndash;3 days)</a>
+        <a class="wf-btn ghost block" href="toggle-form.html">Use a different reference account</a>
+      </div>
+
+      <div class="wf-note"><b>Option A:</b> the system does not decide &mdash; the customer picks the next step. A CDC event is fired on failure.</div>
+    </section>
+  </div>
+  <script src="nav.js"></script>
+</body>
+</html>

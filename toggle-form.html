@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WD page (Instant ON) · Wireframe</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wf-stage">
+    <section class="wf-screen">
+      <span class="wf-pill">Step 1 · Withdrawal page</span>
+      <h1 class="wf-h1">Transfer to your reference account</h1>
+      <p class="wf-sub">Usually credited the same day, or the next banking day at the latest.</p>
+
+      <div class="wf-toggle-row on" id="row">
+        <div style="flex:1">
+          <div class="tl">Instant withdrawal <span class="wf-tag" id="tag">in seconds</span></div>
+          <div class="wf-bar w90"></div>
+          <div class="wf-bar w60"></div>
+        </div>
+        <div class="wf-toggle on" id="tog"><span class="knob"></span></div>
+      </div>
+
+      <div class="wf-field"><span class="lab">Recipient</span><span class="val">John Doe</span></div>
+      <div class="wf-field dropdown"><div><span class="lab">IBAN of reference account</span><span class="val">DE12 &middot;&middot;&middot;&middot; 1012</span></div><span class="chev">&#9662;</span></div>
+      <div class="wf-field"><span class="lab">Account to be debited</span><span class="val">Raisin account</span></div>
+      <div class="wf-field"><span class="lab">Available balance</span><span class="val">87,579.00 &euro;</span></div>
+      <div class="wf-field input"><span class="lab">Amount to transfer</span><span class="val">10,000.00 &euro;</span></div>
+      <div class="wf-field input"><span class="lab">Intended use (optional)</span><span class="val" style="color:#bbb">&mdash;</span></div>
+
+      <div class="wf-actions"><a class="wf-btn primary" id="cta" href="toggle-verification.html">Withdraw instantly</a></div>
+
+      <div class="wf-note"><b>Instant toggle is ON by default.</b> If turned OFF &rarr; standard SEPA withdrawal (1&ndash;3 days) and the CTA changes to &ldquo;Withdraw&rdquo;.</div>
+    </section>
+  </div>
+  <script src="nav.js"></script>
+  <script>
+    var tog = document.getElementById('tog'),
+        row = document.getElementById('row'),
+        cta = document.getElementById('cta'),
+        tag = document.getElementById('tag'),
+        on = true;
+    function sync() {
+      if (on) {
+        tog.className = 'wf-toggle on'; row.className = 'wf-toggle-row on';
+        cta.textContent = 'Withdraw instantly'; cta.href = 'toggle-verification.html';
+        tag.textContent = 'in seconds';
+      } else {
+        tog.className = 'wf-toggle off'; row.className = 'wf-toggle-row off';
+        cta.textContent = 'Withdraw'; cta.href = 'classic-started.html';
+        tag.textContent = '1\u20133 days';
+      }
+    }
+    tog.onclick = function () { on = !on; sync(); };
+    sync();
+  </script>
+</body>
+</html>
